@@ -4,23 +4,25 @@
 [![rank](https://make.fun/badge/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6/warcomander/lights-out-by-ten/rank.svg)](https://make.fun/bounty/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6)
 [![reward](https://make.fun/badge/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6/warcomander/lights-out-by-ten/reward.svg)](https://make.fun/bounty/u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6?utm_source=github&utm_medium=readme&utm_campaign=u-ikancesi-the-resolution-i-already-broke-one-funny-98d193b6)
 
-Entry for the make.fun bounty "The Resolution I Already Broke:
-One Funny Line": a single line (122 characters) confessing a
-lights-out-by-ten resolution already broken at 2:04 a.m. by a
-"Fix Your Sleep Schedule" video watched at double speed.
+A confession in 122 characters for make.fun's broken-resolution
+bounty. Ten o'clock was the promise. At 2:04 a.m. the narrator is
+still awake, studying a sleep-schedule video at double speed —
+the cure researched inside the disease, hurried.
 
-## Run
+Why this line: an exact hour instead of a vague "late", a titled
+video the reader can picture, and the last three words doing the
+damage. Nothing after the punchline, nothing wasted before it.
 
-```sh
-python3 main.py            # writes /output/entry.txt
-OUTPUT_DIR=/tmp/out python3 main.py   # writes /tmp/out/entry.txt
-```
+Running it writes entry.txt into /output, or into OUTPUT_DIR when
+that variable points somewhere else:
 
-`main.py` validates the line against the gate (UTF-8, 1–160
-characters, one clean line, no padding or surrounding quotes),
-writes it with no trailing newline, then reads it back and asserts
-the file on disk matches exactly.
+    python3 main.py
+    OUTPUT_DIR=/tmp/out python3 main.py
 
-## License
+Before writing, the program checks the gate itself: UTF-8, one
+clean line, between 1 and 160 characters, no padding, no wrapping
+quotes, no control characters. After writing, it reads the file
+back and refuses to finish unless the bytes match the line and
+the count is exactly 122.
 
-MIT — see [LICENSE](LICENSE).
+MIT licensed; the LICENSE file carries the terms.

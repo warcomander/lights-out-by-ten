@@ -48,8 +48,17 @@ def validate(entry: str) -> str:
     return entry
 
 
+def confess(entry: str) -> str:
+    """The resolution must be named before it is broken on record."""
+    if not entry.startswith("My resolution was"):
+        raise ValueError("entry must open by naming the resolution")
+    if entry.count(";") != 1:
+        raise ValueError("entry needs exactly one turn, marked by ';'")
+    return entry
+
+
 def main() -> None:
-    entry = validate(ENTRY)
+    entry = confess(validate(ENTRY))
     out_dir = Path(os.environ.get("OUTPUT_DIR") or "/output")
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "entry.txt"
